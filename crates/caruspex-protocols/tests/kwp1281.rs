@@ -588,6 +588,30 @@ fn values_an_audi_a6_showed_as_raw_formulas() {
 }
 
 #[test]
+fn the_values_of_the_esp_keep_their_sign() {
+    // As in kw1281test (MIT, SensorValueTests.cs at commit ee95d17). Until
+    // now these were "Formula 44" with a number up to 65535.
+    let _lang = german();
+    for (formula, a, b, value, unit, label) in [
+        (0x43, 0xFF, 0xFF, -2.5, "Grad", "Lenkwinkel"),
+        (0x43, 0x00, 0x04, 10.0, "Grad", "Lenkwinkel"),
+        (0x44, 0x00, 0x00, 0.0, "°/s", "Gierrate"),
+        (0x44, 0xFF, 0xFF, -0.1358, "°/s", "Gierrate"),
+        (0x45, 0x00, 0x64, 32.55, "bar", "Bremsdruck"),
+        (0x46, 0x00, 0x0A, 1.92, "m/s²", "Querbeschleunigung"),
+        (0x46, 0x80, 0x00, -6291.456, "m/s²", "Querbeschleunigung"),
+        // Read from an ESP unit 1C0907379M, group 005.
+        (0x53, 0x00, 0x42, 0.66, "bar", "Druck"),
+        (0x53, 0xFF, 0xF6, -0.1, "bar", "Druck"),
+    ] {
+        let v = decode_measurement(formula, a, b);
+        assert!(v.valid && approx(v.value, value), "{formula:02X}: {v:?}");
+        assert_eq!(v.unit, unit, "{formula:02X}");
+        assert_eq!(v.label, format!("{label} (unbestätigt)"), "{formula:02X}");
+    }
+}
+
+#[test]
 fn a_measuring_value_marked_valid_is_a_number() {
     for formula in 0..=255u8 {
         for a in [0u8, 1, 127, 128, 255] {

@@ -1008,6 +1008,8 @@ pub fn decode_measurement(formula: u8, a: u8, b: u8) -> MeasuringValue {
     let db = f64::from(b);
     // Only one free source has the formula, and no car has confirmed it.
     let unconfirmed = |label: &str| format!("{label} ({})", l("unbestätigt", "unconfirmed"));
+    // The ESP sensors swing around zero: one signed number, high byte first.
+    let signed = f64::from(i16::from_be_bytes([a, b]));
     let (value, unit, label): (f64, &str, String) = match formula {
         0x00 => {
             return MeasuringValue {
@@ -1139,6 +1141,30 @@ pub fn decode_measurement(formula: u8, a: u8, b: u8) -> MeasuringValue {
         ),
         0x36 => (da * 256.0 + db, "", l("Zähler", "Counter").into()),
         0x37 => (da * db / 200.0, "s", l("Zeit", "Time").into()),
+        // The values of the ESP: kw1281test (MIT, SensorValue.cs at commit
+        // ee95d17). Its test of 0x53 rests on the bytes of a real ESP unit
+        // (1C0907379M, group 005).
+        0x43 => (
+            signed * 2.5,
+            l("Grad", "deg"),
+            unconfirmed(l("Lenkwinkel", "Steering angle")),
+        ),
+        0x44 => (
+            signed * 0.1358,
+            "°/s",
+            unconfirmed(l("Gierrate", "Yaw rate")),
+        ),
+        0x45 => (
+            signed * 0.3255,
+            "bar",
+            unconfirmed(l("Bremsdruck", "Brake pressure")),
+        ),
+        0x46 => (
+            signed * 0.192,
+            "m/s²",
+            unconfirmed(l("Querbeschleunigung", "Lateral acceleration")),
+        ),
+        0x53 => (signed * 0.01, "bar", unconfirmed(l("Druck", "Pressure"))),
         _ => (
             da * 256.0 + db,
             "",
