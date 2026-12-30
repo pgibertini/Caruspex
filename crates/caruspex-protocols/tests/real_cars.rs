@@ -73,3 +73,28 @@ fn audi_tt_8n_mk60_abs_wheel_speeds_decode() {
     let speeds: Vec<f64> = v.iter().map(|m| m.value).collect();
     assert_eq!(speeds, [6.0, 6.0, 5.0, 6.0]);
 }
+
+#[test]
+fn vw_golf_4_mk60_esp_sensors_decode() {
+    // VW Golf IV 1.6 (AZD), MK60 ESP 1C0907379E, KWP2000 at header address
+    // 0x28, car parked, wheels straight, on 2026-12-30. The log hid the
+    // bytes; these are rebuilt from the raw numbers it showed (0, 31, 65511
+    // and 0.36 bar). At rest every sensor has to read close to zero.
+    let _lang = common::german();
+    let v = fields(&[0x51, 0x00, 0x00, 0x52, 0x00, 0x1F, 0x55, 0xFF, 0xE7]);
+    assert_eq!(v.len(), 3);
+    assert!(v.iter().all(|m| m.valid));
+    assert!(v[0].label.starts_with("Lenkwinkel"));
+    assert!(approx(v[0].value, 0.0));
+    assert!(v[1].label.starts_with("Querbeschleunigung"));
+    assert!(approx(v[1].value, 0.30411));
+    assert_eq!(v[1].unit, "m/s²");
+    assert!(v[2].label.starts_with("Gierrate"));
+    assert!(approx(v[2].value, -0.071625));
+    assert_eq!(v[2].unit, "°/s");
+
+    // Group 005: brake pressure, pedal not touched.
+    let v = fields(&[0x53, 0x00, 0x24]);
+    assert!(approx(v[0].value, 0.36));
+    assert_eq!(v[0].unit, "bar");
+}

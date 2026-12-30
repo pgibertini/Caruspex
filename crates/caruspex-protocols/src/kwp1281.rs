@@ -1164,7 +1164,24 @@ pub fn decode_measurement(formula: u8, a: u8, b: u8) -> MeasuringValue {
             "m/s²",
             unconfirmed(l("Querbeschleunigung", "Lateral acceleration")),
         ),
+        // 0x51, 0x52 and 0x55 are group 004 of the MK60 in a VW Golf IV
+        // (1C0907379E); the factors are those of the same kw1281test table.
+        0x51 => (
+            signed * 0.04375,
+            l("Grad", "deg"),
+            unconfirmed(l("Lenkwinkel", "Steering angle")),
+        ),
+        0x52 => (
+            signed * 0.00981,
+            "m/s²",
+            unconfirmed(l("Querbeschleunigung", "Lateral acceleration")),
+        ),
         0x53 => (signed * 0.01, "bar", unconfirmed(l("Druck", "Pressure"))),
+        0x55 => (
+            signed * 0.002865,
+            "°/s",
+            unconfirmed(l("Gierrate", "Yaw rate")),
+        ),
         _ => (
             da * 256.0 + db,
             "",
