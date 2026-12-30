@@ -42,9 +42,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Windows 8 vCPU
-            os: ci-windows-8
-            artifact: caruspex-ci-windows-8
+          - name: Windows GitHub
+            os: windows-latest
+            artifact: caruspex-windows-latest
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
