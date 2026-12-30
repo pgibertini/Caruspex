@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, "ci-trial/**"]
     # A version tag (v0.9.0) also publishes a release with the packages.
     tags: ["v*"]
   pull_request:

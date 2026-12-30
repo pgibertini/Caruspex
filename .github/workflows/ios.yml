@@ -5,7 +5,7 @@ name: iOS
 # iPhone app. Not a required check.
 on:
   push:
-    branches: [main]
+    branches: [main, "ci-trial/**"]
     tags: ["v*"]
   pull_request:
     paths:
