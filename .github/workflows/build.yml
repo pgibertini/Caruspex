@@ -43,7 +43,7 @@ jobs:
       matrix:
         include:
           - name: Windows
-            os: [self-hosted, ci-windows]
+            os: ci-windows
             artifact: caruspex-windows-x64
 
     steps:
