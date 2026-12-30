@@ -28,7 +28,7 @@ struct BaudLine {
     garbled: Option<u8>,
     dead: bool,
     switches: Vec<u32>,
-    /// So many wake-ups come garbled (AD) at the right rate as well.
+    /// So many wake-ups come garbled (81) at the right rate as well.
     bad_syncs: usize,
 }
 
@@ -79,7 +79,7 @@ impl ByteStream for BaudLine {
         self.garbled = (self.baud != wanted).then(|| garbled_sync(wanted, self.baud));
         if self.garbled.is_none() && self.bad_syncs > 0 {
             self.bad_syncs -= 1;
-            self.garbled = Some(0xAD);
+            self.garbled = Some(0x81);
         }
         self.dead = false;
         self.inner.slow_init(address)
@@ -132,26 +132,45 @@ fn a_sync_byte_of_double_length_brings_4800_baud() {
     assert_eq!(line.stream().switches[3..], [10400, 4800]);
 }
 
-/// The airbag unit of a VW Golf IV answered AD at 9600 and at 10400 baud, and
-/// was heard at 10400 in another scan.
+/// The airbag unit of a VW Golf IV talks at 9600 baud. Now and then its sync
+/// byte came damaged there (81), and 10400 then gave 95, which is what 9600
+/// looks like at that rate. The way back is the last try.
 #[test]
-fn a_sync_byte_garbled_twice_gets_a_last_try() {
+fn a_sync_byte_damaged_at_the_right_rate_brings_it_back() {
     let _lang = german();
     let _clock = VirtualClock::start();
+    assert_eq!(garbled_sync(9600, 10400), 0x95);
     let connect = |bad_syncs| {
-        let mut line = VagKLine::new(BaudLine::new(&[(0x15, 10400)]), None);
+        let mut line = VagKLine::new(BaudLine::new(&[]), None);
         line.stream_mut().bad_syncs = bad_syncs;
         line.set_baud_fallback(true);
         let found = line.connect(Ecu::Airbag);
-        (found, line.stream().switches.clone())
+        let baud = line.baud_of(Ecu::Airbag);
+        (found, baud, line.stream().switches.clone())
     };
-    let (found, switches) = connect(1);
+    let (found, baud, switches) = connect(1);
     found.expect("connects at the third try");
-    assert_eq!(switches, [9600, 10400, 10400]);
+    assert_eq!(baud, Some(9600));
+    assert_eq!(switches, [9600, 10400, 9600]);
     // Three tries are the end of it.
-    let (found, switches) = connect(5);
+    let (found, _, switches) = connect(5);
     assert!(found.is_err());
-    assert_eq!(switches, [9600, 10400, 10400]);
+    assert_eq!(switches, [9600, 10400, 9600]);
+}
+
+/// The Climatronic of the same car talks at 10400. The second round of a
+/// scan asks at 4800 first; at 9600 its sync byte came as B5.
+#[test]
+fn a_start_at_4800_still_reaches_a_unit_at_10400() {
+    let _lang = german();
+    let _clock = VirtualClock::start();
+    assert_eq!(garbled_sync(10400, 9600), 0xB5);
+    let climate = Ecu::from_address(0x08);
+    let mut line = VagKLine::new(BaudLine::new(&[(0x08, 10400)]), None);
+    line.set_baud_fallback(true);
+    assert!(line.try_first_at(climate, 4800));
+    line.connect(climate).expect("connects at the third try");
+    assert_eq!(line.stream().switches, [4800, 9600, 10400]);
 }
 
 #[test]

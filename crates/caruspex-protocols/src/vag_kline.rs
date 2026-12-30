@@ -250,10 +250,13 @@ impl<S: ByteStream> VagKLine<S> {
                 {
                     Some(baud)
                 }
-                // The airbag unit of a VW Golf IV, on a cable with a CH340:
-                // one time garbled at both rates, another time it was heard
-                // at 10400. So it gets the long rest and one more try too.
-                WakeFailure::WrongSync(..) if switched && index == 1 => Some(baud),
+                // Garbled at the second rate as well, so the first one may
+                // have been right and its sync byte only damaged. The airbag
+                // unit of a VW Golf IV talks at 9600, but gave 81 there and
+                // then 95 at 10400, on a cable with a CH340.
+                WakeFailure::WrongSync(sync, _) if switched && index == 1 => {
+                    Some(rate_after_garbled(baud, sync))
+                }
                 _ => None,
             };
             let text = failure.into_text();
