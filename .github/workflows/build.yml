@@ -82,7 +82,7 @@ jobs:
       # Written on main only (see the Checks job).
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          # One cache per kind of runner, written here so that a second run can be measured.
+          # One cache per kind of runner, written here so that a second run, such as this one, can be measured.
           key: ${{ matrix.os }}
           save-if: true
 
