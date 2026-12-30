@@ -1,8 +1,8 @@
-name: Build (Windows trial)
+name: Build (speed trial)
 
 on:
   push:
-    branches: ["ci-trial/our-windows"]
+    branches: ["ci-trial/speed-linux"]
     # A version tag (v0.9.0) also publishes a release with the packages.
     tags: ["v*"]
   pull_request:
@@ -42,12 +42,18 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Windows 4 vCPU
-            os: ci-windows-4
-            artifact: caruspex-ci-windows-4
-          - name: Windows 8 vCPU
-            os: ci-windows-8
-            artifact: caruspex-ci-windows-8
+          - name: Linux GitHub
+            os: ubuntu-22.04
+            artifact: caruspex-ubuntu-22.04
+          - name: Linux 4 vCPU
+            os: ci-linux-4
+            artifact: caruspex-ci-linux-4
+          - name: Linux 8 vCPU
+            os: ci-linux-8
+            artifact: caruspex-ci-linux-8
+          - name: Linux 14 vCPU
+            os: ci-linux-14
+            artifact: caruspex-ci-linux-14
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
