@@ -42,9 +42,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Linux 8 vCPU
-            os: ci-linux-8
-            artifact: caruspex-ci-linux-8
+          - name: Linux 4 vCPU
+            os: ci-linux-4
+            artifact: caruspex-ci-linux-4
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
