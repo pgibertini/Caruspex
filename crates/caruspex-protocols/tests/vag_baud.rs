@@ -28,6 +28,8 @@ struct BaudLine {
     garbled: Option<u8>,
     dead: bool,
     switches: Vec<u32>,
+    /// So many wake-ups come garbled (AD) at the right rate as well.
+    bad_syncs: usize,
 }
 
 /// What a line at `heard` makes of the sync byte 0x55 sent at `sent` baud,
@@ -49,6 +51,7 @@ impl BaudLine {
             garbled: None,
             dead: false,
             switches: Vec::new(),
+            bad_syncs: 0,
         }
     }
 }
@@ -74,6 +77,10 @@ impl ByteStream for BaudLine {
             .find(|(a, _)| *a == address)
             .map_or(9600, |(_, b)| *b);
         self.garbled = (self.baud != wanted).then(|| garbled_sync(wanted, self.baud));
+        if self.garbled.is_none() && self.bad_syncs > 0 {
+            self.bad_syncs -= 1;
+            self.garbled = Some(0xAD);
+        }
         self.dead = false;
         self.inner.slow_init(address)
     }
@@ -123,6 +130,28 @@ fn a_sync_byte_of_double_length_brings_4800_baud() {
     // The ABS starts at 10400 and gets there as well.
     line.connect(Ecu::Abs).expect("connects at 4800");
     assert_eq!(line.stream().switches[3..], [10400, 4800]);
+}
+
+/// The airbag unit of a VW Golf IV answered AD at 9600 and at 10400 baud, and
+/// was heard at 10400 in another scan.
+#[test]
+fn a_sync_byte_garbled_twice_gets_a_last_try() {
+    let _lang = german();
+    let _clock = VirtualClock::start();
+    let connect = |bad_syncs| {
+        let mut line = VagKLine::new(BaudLine::new(&[(0x15, 10400)]), None);
+        line.stream_mut().bad_syncs = bad_syncs;
+        line.set_baud_fallback(true);
+        let found = line.connect(Ecu::Airbag);
+        (found, line.stream().switches.clone())
+    };
+    let (found, switches) = connect(1);
+    found.expect("connects at the third try");
+    assert_eq!(switches, [9600, 10400, 10400]);
+    // Three tries are the end of it.
+    let (found, switches) = connect(5);
+    assert!(found.is_err());
+    assert_eq!(switches, [9600, 10400, 10400]);
 }
 
 #[test]
