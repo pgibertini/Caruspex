@@ -6,7 +6,7 @@ import { translator } from "../../i18n";
 import { isAndroid, isIos, isMobileApp, noKklCable, noKLineCable } from "../../lib/platform";
 import { endsTyping } from "../../lib/typing";
 import { cableNote } from "../../state/kLine";
-import { BluetoothPermission, KklPageButton, ModeChip, ObdlinkMxNote, RefreshButton } from "./parts";
+import { BluetoothPermission, KklConnectButton, ModeChip, ObdlinkMxNote, RefreshButton } from "./parts";
 import { CAN_RATES, CAN_WIFI, canFdPossible, maybeKklCable, portLabel, type Mode, type StartConnect } from "./shared";
 import type { AdapterChoice } from "./useAdapterChoice";
 import type { Bluetooth } from "./useBluetooth";
@@ -29,11 +29,13 @@ export function AdapterOptions({
   adapter,
   bt,
   startConnect,
+  connectKkl,
   pro,
 }: {
   adapter: AdapterChoice;
   bt: Bluetooth;
   startConnect: StartConnect;
+  connectKkl: () => void;
   pro: boolean;
 }) {
   const {
@@ -181,10 +183,10 @@ export function AdapterOptions({
               <div className="connect-silent">
                 <div className="hint">
                   {tr(
-                    "Ist das ein KKL-Kabel (VAG 409.1)? Dann nicht hier verbinden: Darin steckt kein ELM327, es spricht auf einer eigenen Seite direkt mit den Steuergeräten.",
+                    "Ist das ein KKL-Kabel (VAG 409.1)? Darin steckt kein ELM327, es spricht direkt mit den Steuergeräten.",
                   )}
                 </div>
-                <KklPageButton />
+                <KklConnectButton onConnect={connectKkl} />
               </div>
             ) : null}
           </>

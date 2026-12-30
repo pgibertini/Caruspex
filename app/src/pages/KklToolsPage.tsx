@@ -6,7 +6,7 @@ import type { KklEcuInfo } from "../api";
 import { confirm } from "../components/Modal";
 import { Button, Card, NumberInput, Page, PageHeader, Select, Value } from "../components/ui";
 import { translator } from "../i18n";
-import { useBackendEvent } from "../lib/hooks";
+import { useAppEvent, useBackendEvent } from "../lib/hooks";
 import { kklOnlyReads } from "../lib/platform";
 import { onlyReadsNote } from "../state/kLine";
 import { noteCable } from "../state/problem";
@@ -56,6 +56,14 @@ export default function KklToolsPage() {
   };
   const [message, setMessage] = useState(() => ({ text: unavailable(), error: false }));
   const logRef = useRef<HTMLDivElement>(null);
+
+  // From the unit's entry on "Alle Steuergeräte". A session with another unit
+  // ends first: the choice is locked while one is open.
+  useAppEvent<number>("kkl:unit", (address) => {
+    if (!ecus.some((e) => e.address === address) || address === ecu) return;
+    if (connected) void call("close_kkl");
+    setEcu(address);
+  });
 
   useEffect(() => {
     void call("kkl_ecus").then(

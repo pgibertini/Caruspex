@@ -27,6 +27,7 @@ import "./EcuPage.css";
 
 // Only over a KKL cable, and only once a unit was found.
 const KklBlocks = lazy(() => import("./ecu/KklBlocks"));
+const KklMore = lazy(() => import("./ecu/KklMore"));
 
 const tr = translator("caruspex::EcuPage");
 const tu = translator("caruspex::Usability");
@@ -520,6 +521,7 @@ export default function EcuPage() {
                   <h3 className="section-title">{t("caruspex::SettingsPage", "Messwerte")}</h3>
                   <Suspense fallback={null}>
                     <KklBlocks key={current.request} unit={current} disabled={running} />
+                    <KklMore unit={current} />
                   </Suspense>
                 </>
               ) : null}

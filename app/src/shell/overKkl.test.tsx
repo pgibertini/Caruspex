@@ -15,6 +15,7 @@ vi.mock("../components/Term", async (original) => ({
 }));
 
 import type { ConnectRoute } from "../api";
+import { KklSource } from "../components/KklSource";
 import EvPage from "../pages/EvPage";
 import MonitorPage from "../pages/MonitorPage";
 import ToolsPage from "../pages/ToolsPage";
@@ -37,6 +38,17 @@ it("names the cable and the unit in the title bar", () => {
   expect(bar(true)).toContain(">Verbunden<");
   session.set({ kklUnit: "" });
   expect(bar()).toContain("Verbunden · KKL-Kabel<");
+});
+
+it("names the measuring block of a value, and says when it is not quite the OBD one", () => {
+  connect("kkl", "");
+  session.set({ kklSources: { 0x0b: { block: 3, standard: true }, 0x04: { block: 5, standard: false } } });
+  const note = (pid: number) => renderToStaticMarkup(<KklSource pid={pid} />);
+  expect(note(0x0b)).toContain(">aus Messwertblock 003<");
+  expect(note(0x04)).toContain(">aus Messwertblock 005, nicht der OBD-Wert<");
+  expect(note(0x0c)).toBe("");
+  session.set({ kklSources: {} });
+  expect(note(0x0b)).toBe("");
 });
 
 it("leaves the title bar of other connections as it is", () => {

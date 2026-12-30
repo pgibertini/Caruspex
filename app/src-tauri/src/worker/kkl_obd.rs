@@ -13,7 +13,7 @@ use caruspex_advice::connect_help::LinkKind;
 use caruspex_link::enumerate_ports;
 use caruspex_net::KlineElm;
 use caruspex_protocols::kwp1281::ecu_name;
-use caruspex_protocols::{Ecu, KLineLog, Kwp1281Fault, VagObd, VagOpener};
+use caruspex_protocols::{Ecu, KLineLog, Kwp1281Fault, VagObd, VagOpener, ValueSource};
 use serde_json::{Value, json};
 
 use super::kkl::open_vag_line;
@@ -180,9 +180,24 @@ impl Worker {
         }
         self.kkl_obd = Some(shared);
         self.tell_kkl_unit(Some(Ecu::Engine));
+        let sources: Vec<Value> = self
+            .kkl_sources()
+            .iter()
+            .map(|s| json!({ "pid": s.pid, "block": s.group, "standard": s.standard }))
+            .collect();
+        self.emit("kkl_sources", json!({ "sources": sources }));
         self.kkl_obd_timer.set_interval(KEEP_ALIVE_MS);
         self.kkl_obd_timer.start();
         self.refresh_status_and_faults();
+    }
+
+    /// Which measuring block every value of the connection comes from. Empty
+    /// over any other adapter.
+    pub(super) fn kkl_sources(&self) -> Vec<ValueSource> {
+        self.kkl_obd
+            .as_ref()
+            .map(|obd| locked(obd).sources())
+            .unwrap_or_default()
     }
 
     pub(super) fn kkl_obd_tick(&mut self) {

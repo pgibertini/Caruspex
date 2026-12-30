@@ -440,8 +440,8 @@ pub fn connect_help(f: &ConnectFacts) -> ConnectHelp {
             // First, and instead of the points about an adapter: it has none.
             if f.only_echo {
                 let mut text = l(
-                        "Dieser Anschluss gibt nur das Gesendete zurück, wie es ein KKL-Kabel tut. So ein Kabel spricht direkt mit den Steuergeräten, auf der Seite Steuergeräte über KKL (VW, Audi, Seat, Skoda). Die Seite kommt mit dem Profimodus.",
-                        "This port only returns what was sent, as a KKL cable does. Such a cable talks to the control units directly, on the page Control units via KKL (VW, Audi, Seat, Skoda). That page comes with pro mode.",
+                        "Dieser Anschluss gibt nur das Gesendete zurück, wie es ein KKL-Kabel tut. So ein Kabel spricht direkt mit den Steuergeräten (VW, Audi, Seat, Skoda). Caruspex verbindet sich auch damit: als Adapter das KKL-Kabel wählen.",
+                        "This port only returns what was sent, as a KKL cable does. Such a cable talks to the control units directly (VW, Audi, Seat, Skoda). Caruspex connects over it as well: choose the KKL cable as the adapter.",
                     )
                     .to_string();
                 // No page for it on a phone.
@@ -911,7 +911,7 @@ mod tests {
         let help = connect_help(&facts);
         assert_eq!(ids(&help, CheckState::Problem), ["kkl"]);
         assert!(ids(&help, CheckState::Check).is_empty());
-        assert!(help.items[0].text.contains("Steuergeräte über KKL"));
+        assert!(help.items[0].text.contains("das KKL-Kabel wählen"));
         assert!(help.items[0].text.contains("BMW"));
         // The BMW page is missing on a phone.
         let phone = connect_help(&ConnectFacts {

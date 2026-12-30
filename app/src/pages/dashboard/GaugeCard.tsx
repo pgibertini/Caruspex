@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { call } from "../../api";
 import type { PidInfo } from "../../api";
 import { Gauge } from "../../components/Gauge";
+import { KklSource } from "../../components/KklSource";
 import { Icon } from "../../components/Icon";
 import { Button, Card } from "../../components/ui";
 import { translator } from "../../i18n";
@@ -194,6 +195,7 @@ function LiveGauge({ spec }: { spec: PidInfo }) {
         warnTo={warn ? shown(spec.warnHigh * times) : undefined}
         size={170}
       />
+      <KklSource pid={spec.key} />
     </div>
   );
 }

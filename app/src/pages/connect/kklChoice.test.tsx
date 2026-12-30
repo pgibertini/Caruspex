@@ -26,7 +26,7 @@ vi.mock("./useAdapterChoice", async (original) => {
 
 import { setProMode, settingsStore } from "../../state/session";
 import ConnectPage from "../ConnectPage";
-import type { ConnectLatest } from "./shared";
+import type { ConnectLatest, Mode, StartConnect } from "./shared";
 import { useConnection } from "./useConnection";
 
 const page = (mode: string) => {
@@ -43,7 +43,6 @@ it("stands next to the other adapters, also for beginners", () => {
   const html = page("cable");
   expect(html).toContain("KKL-Kabel</button>");
   expect(html.indexOf("KKL-Kabel</button>")).toBeLessThan(html.indexOf("Lkw, Bus und weitere"));
-  expect(html).not.toContain("Zur KKL-Seite");
 });
 
 it("says what the cable is and lets one choose its port", () => {
@@ -56,15 +55,19 @@ it("says what the cable is and lets one choose its port", () => {
 });
 
 it("connects here, without another page or pro mode", () => {
-  let start = () => {};
-  function Probe() {
-    const latest = { current: { mode: "kkl", port: "/dev/ttyUSB0", connected: false, connecting: false } as ConnectLatest };
+  let start: StartConnect = () => {};
+  function Probe({ mode }: { mode: Mode }) {
+    const latest = { current: { mode, port: "/dev/ttyUSB0", connected: false, connecting: false } as ConnectLatest };
     start = useConnection(latest, (_search, go) => go()).startConnect;
     return null;
   }
-  renderToStaticMarkup(<Probe />);
+  renderToStaticMarkup(<Probe mode="kkl" />);
   start();
   expect(calls.filter((name) => name.startsWith("open_"))).toEqual(["open_kkl_obd"]);
+  // The button after a search that only found the echo of such a cable.
+  renderToStaticMarkup(<Probe mode="cable" />);
+  start({ mode: "kkl" });
+  expect(calls.filter((name) => name.startsWith("open_"))).toEqual(["open_kkl_obd", "open_kkl_obd"]);
   expect(calls.filter((name) => name.startsWith("page:"))).toEqual([]);
   expect(settingsStore.get().values.proMode).toBe(false);
 });

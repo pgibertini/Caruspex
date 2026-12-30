@@ -162,6 +162,18 @@ fn encode(pid: u8, value: f64) -> Vec<u8> {
     }
 }
 
+/// Where a value of the connection comes from.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct ValueSource {
+    pub pid: u8,
+    /// The measuring block it is read from.
+    pub group: u8,
+    /// Whether it is the quantity SAE J1979 means by the PID. The load is
+    /// not: J1979 has a formula for it, and no free source says how the
+    /// unit gets the one of block 005. No rule may judge such a value.
+    pub standard: bool,
+}
+
 /// "P1564" as the two bytes of a trouble code.
 fn code_bytes(p_code: &str) -> Option<[u8; 2]> {
     let digits = p_code.strip_prefix('P')?;
@@ -238,6 +250,18 @@ impl VagObd {
 
     pub fn identification(&self) -> &[String] {
         &self.identification
+    }
+
+    /// Where the values come from that this unit sends, by PID.
+    pub fn sources(&self) -> Vec<ValueSource> {
+        self.found
+            .iter()
+            .map(|(&pid, &index)| ValueSource {
+                pid,
+                group: PLACES[index].group,
+                standard: pid != 0x04,
+            })
+            .collect()
     }
 
     /// Lets go of the cable. Nothing answers until [`Self::resume`].
@@ -362,19 +386,18 @@ impl VagObd {
             .collect()
     }
 
-    /// The fault memory as trouble codes: intermittent entries as pending
-    /// (07), the others as stored (03). VAG numbers without a P-code have
-    /// no place in either; the list is refused then, since a list without
-    /// them would say that the memory is empty.
+    /// The fault memory as stored trouble codes (03). An intermittent entry is
+    /// stored as well: it says that the fault is not there right now, while a
+    /// pending code (07) is one the unit has not confirmed yet. These units
+    /// know no such state, so that list is always empty. VAG numbers without
+    /// a P-code have no place there; the list is refused then, since a list
+    /// without them would say that the memory is empty.
     fn codes(&mut self, service: u8) -> Vec<Vec<u8>> {
         let Some(faults) = self.unit().and_then(|u| u.read_faults().ok()) else {
             return Vec::new();
         };
         let mut codes = Vec::new();
-        for fault in &faults {
-            if fault.sporadic != (service == 0x07) {
-                continue;
-            }
+        for fault in faults.iter().filter(|_| service == 0x03) {
             match code_bytes(&vag_code_to_p_code(fault.code)) {
                 Some(code) => codes.push(code),
                 // "Conditions not correct" (ISO 14230-3).
@@ -621,6 +644,15 @@ mod tests {
     }
 
     #[test]
+    fn every_value_says_where_it_comes_from() {
+        let sources = connected(&golf()).sources();
+        let of = |pid: u8| sources.iter().find(|s| s.pid == pid).unwrap();
+        assert_eq!((of(0x0B).group, of(0x0B).standard), (3, true));
+        assert_eq!((of(0x04).group, of(0x04).standard), (5, false));
+        assert_eq!(sources.iter().filter(|s| !s.standard).count(), 1);
+    }
+
+    #[test]
     fn faults_become_trouble_codes() {
         let car = golf();
         let mut obd = connected(&car);
@@ -629,14 +661,10 @@ mod tests {
         car.lock().unwrap().faults = vec![(17972, true), (16684, false)];
         assert_eq!(
             obd.request(&[0x03]),
-            [vec![0x43, 0x03, 0x00, 0, 0, 0, 0]],
-            "P0300"
+            [vec![0x43, 0x15, 0x64, 0x03, 0x00, 0, 0]],
+            "P1564 is intermittent, and stored like P0300"
         );
-        assert_eq!(
-            obd.request(&[0x07]),
-            [vec![0x47, 0x15, 0x64, 0, 0, 0, 0]],
-            "P1564"
-        );
+        assert_eq!(obd.request(&[0x07]), [vec![0x47, 0, 0, 0, 0, 0, 0]]);
         // A number that is no P-code must not look like an empty memory.
         car.lock().unwrap().faults = vec![(532, false)];
         assert_eq!(obd.request(&[0x03]), [vec![0x7F, 0x03, 0x22]]);

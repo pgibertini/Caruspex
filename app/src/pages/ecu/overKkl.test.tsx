@@ -20,6 +20,7 @@ import { Sidebar } from "../../shell/Sidebar";
 import { session, setProMode } from "../../state/session";
 import { EcuKind, busFor } from "../../xray/layout";
 import EcuPage from "../EcuPage";
+import KklMore from "./KklMore";
 
 const connect = (kind: string) => session.set({ connected: true, route: { kind, device: "" } as ConnectRoute });
 
@@ -47,6 +48,14 @@ it("shows one page for all units in the sidebar", () => {
   expect(renderToStaticMarkup(<Sidebar compact={false} />)).not.toContain(old);
   connect("serial");
   expect(renderToStaticMarkup(<Sidebar compact={false} />)).toContain(old);
+});
+
+it("leads on to the basic setting of the engine and to the output tests", () => {
+  const more = (request: number) => renderToStaticMarkup(<KklMore unit={{ request } as UdsEcuRow} />);
+  expect(more(0x01)).toContain("Drosselklappe</button>");
+  expect(more(0x01)).toContain("Anpassung und Stellglieder</button>");
+  expect(more(0x08)).not.toContain("Drosselklappe</button>");
+  expect(more(0x08)).toContain("Anpassung und Stellglieder</button>");
 });
 
 it("keeps the name of a K-line unit and draws it on that line", () => {

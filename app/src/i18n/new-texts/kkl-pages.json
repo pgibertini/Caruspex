@@ -334,5 +334,101 @@
    "hi": "केवल पढ़ता है। जब तक यह ब्लॉक चलता है, इंजन के मान रुके रहते हैं।",
    "id": "Hanya membaca. Selama blok ini berjalan, nilai mesin berhenti."
   }
+ },
+ {
+  "context": "caruspex::KklConnection",
+  "de": "aus Messwertblock %1",
+  "en": "from measuring block %1",
+  "tr": {
+   "es": "del bloque de valores %1",
+   "fr": "du bloc de mesure %1",
+   "pt": "do bloco de medição %1",
+   "it": "dal blocco di misura %1",
+   "nl": "uit meetwaardeblok %1",
+   "pl": "z bloku pomiarowego %1",
+   "cs": "z bloku hodnot %1",
+   "ru": "из блока измерений %1",
+   "uk": "з блока вимірювань %1",
+   "tr": "%1 numaralı ölçüm bloğundan",
+   "ar": "من مجموعة القياس %1",
+   "he": "מבלוק מדידה %1",
+   "zh": "来自测量块 %1",
+   "ja": "測定ブロック %1 から",
+   "ko": "측정 블록 %1에서",
+   "hi": "मापन ब्लॉक %1 से",
+   "id": "dari blok pengukuran %1"
+  }
+ },
+ {
+  "context": "caruspex::KklConnection",
+  "de": "aus Messwertblock %1, nicht der OBD-Wert",
+  "en": "from measuring block %1, not the OBD value",
+  "tr": {
+   "es": "del bloque de valores %1, no es el valor OBD",
+   "fr": "du bloc de mesure %1, pas la valeur OBD",
+   "pt": "do bloco de medição %1, não é o valor OBD",
+   "it": "dal blocco di misura %1, non è il valore OBD",
+   "nl": "uit meetwaardeblok %1, niet de OBD-waarde",
+   "pl": "z bloku pomiarowego %1, to nie wartość OBD",
+   "cs": "z bloku hodnot %1, není to hodnota OBD",
+   "ru": "из блока измерений %1, не значение OBD",
+   "uk": "з блока вимірювань %1, не значення OBD",
+   "tr": "%1 numaralı ölçüm bloğundan, OBD değeri değil",
+   "ar": "من مجموعة القياس %1، وليست قيمة OBD",
+   "he": "מבלוק מדידה %1, לא ערך ה-OBD",
+   "zh": "来自测量块 %1，不是 OBD 值",
+   "ja": "測定ブロック %1 から。OBD の値ではありません",
+   "ko": "측정 블록 %1에서, OBD 값이 아님",
+   "hi": "मापन ब्लॉक %1 से, OBD मान नहीं",
+   "id": "dari blok pengukuran %1, bukan nilai OBD"
+  }
+ },
+ {
+  "context": "caruspex::KklConnection",
+  "de": "Grundeinstellung der Drosselklappe, Anpassungskanäle und Stellgliedtest haben eigene Seiten. Bevor sich am Auto etwas bewegt, fragt Caruspex dort nach.",
+  "en": "The basic setting of the throttle body, the adaptation channels and the output test have pages of their own. Before anything moves in the car, Caruspex asks there.",
+  "tr": {
+   "es": "El ajuste básico de la mariposa, los canales de adaptación y la prueba de actuadores tienen sus propias páginas. Antes de que algo se mueva en el coche, Caruspex pregunta allí.",
+   "fr": "Le réglage de base du papillon, les canaux d'adaptation et le test des actionneurs ont leurs propres pages. Avant que quelque chose ne bouge dans la voiture, Caruspex y demande confirmation.",
+   "pt": "O ajuste básico da borboleta, os canais de adaptação e o teste de atuadores têm páginas próprias. Antes de algo se mover no carro, o Caruspex pergunta ali.",
+   "it": "La regolazione di base della farfalla, i canali di adattamento e il test degli attuatori hanno pagine proprie. Prima che qualcosa si muova nell'auto, Caruspex lo chiede lì.",
+   "nl": "De basisinstelling van de gasklep, de aanpassingskanalen en de actuatortest hebben eigen pagina's. Voordat er iets in de auto beweegt, vraagt Caruspex het daar.",
+   "pl": "Nastawa podstawowa przepustnicy, kanały adaptacji i test elementów wykonawczych mają osobne strony. Zanim cokolwiek poruszy się w aucie, Caruspex tam o to zapyta.",
+   "cs": "Základní nastavení škrticí klapky, adaptační kanály a test akčních členů mají vlastní stránky. Než se v autě něco pohne, Caruspex se tam zeptá.",
+   "ru": "Базовая настройка дроссельной заслонки, каналы адаптации и тест исполнительных механизмов находятся на отдельных страницах. Прежде чем в машине что-либо сдвинется, Caruspex там спросит.",
+   "uk": "Базове налаштування дросельної заслінки, канали адаптації та тест виконавчих механізмів мають окремі сторінки. Перш ніж в авто щось зрушить, Caruspex там запитає.",
+   "tr": "Gaz kelebeğinin temel ayarı, adaptasyon kanalları ve aktüatör testinin kendi sayfaları var. Araçta bir şey hareket etmeden önce Caruspex orada sorar.",
+   "ar": "للضبط الأساسي لصمام الخانق وقنوات المواءمة واختبار المشغلات صفحات خاصة بها. قبل أن يتحرك أي شيء في السيارة، يسأل Caruspex هناك.",
+   "he": "לכיוון הבסיסי של המצערת, לערוצי ההתאמה ולבדיקת המפעילים יש דפים משלהם. לפני שמשהו זז ברכב, Caruspex שואל שם.",
+   "zh": "节气门基本设定、匹配通道和执行元件测试各有单独的页面。车上任何部件动作之前，Caruspex 都会在那里询问。",
+   "ja": "スロットルの基本設定、アダプテーションチャンネル、アクチュエーターテストにはそれぞれ専用のページがあります。車の何かが動く前に、Caruspex がそこで確認します。",
+   "ko": "스로틀 기본 설정, 적응 채널, 액추에이터 테스트에는 각각 전용 페이지가 있습니다. 차에서 무언가 움직이기 전에 Caruspex가 그곳에서 물어봅니다.",
+   "hi": "थ्रॉटल की बेसिक सेटिंग, अडैप्टेशन चैनल और एक्चुएटर टेस्ट के अपने पेज हैं। कार में कुछ भी हिलने से पहले Caruspex वहाँ पूछता है।",
+   "id": "Setelan dasar throttle, kanal adaptasi, dan uji aktuator punya halaman sendiri. Sebelum ada yang bergerak di mobil, Caruspex bertanya di sana."
+  }
+ },
+ {
+  "context": "caruspex::KklConnection",
+  "de": "Anpassungskanäle und Stellgliedtest haben eine eigene Seite, dieses Steuergerät ist dort schon gewählt. Bevor sich am Auto etwas bewegt, fragt Caruspex dort nach.",
+  "en": "The adaptation channels and the output test have a page of their own, with this control unit already chosen. Before anything moves in the car, Caruspex asks there.",
+  "tr": {
+   "es": "Los canales de adaptación y la prueba de actuadores tienen su propia página, con esta unidad de control ya elegida. Antes de que algo se mueva en el coche, Caruspex pregunta allí.",
+   "fr": "Les canaux d'adaptation et le test des actionneurs ont leur propre page, ce calculateur y est déjà choisi. Avant que quelque chose ne bouge dans la voiture, Caruspex y demande confirmation.",
+   "pt": "Os canais de adaptação e o teste de atuadores têm uma página própria, com esta central já escolhida. Antes de algo se mover no carro, o Caruspex pergunta ali.",
+   "it": "I canali di adattamento e il test degli attuatori hanno una pagina propria, con questa centralina già scelta. Prima che qualcosa si muova nell'auto, Caruspex lo chiede lì.",
+   "nl": "De aanpassingskanalen en de actuatortest hebben een eigen pagina, deze regeleenheid is daar al gekozen. Voordat er iets in de auto beweegt, vraagt Caruspex het daar.",
+   "pl": "Kanały adaptacji i test elementów wykonawczych mają osobną stronę, ten sterownik jest tam już wybrany. Zanim cokolwiek poruszy się w aucie, Caruspex tam o to zapyta.",
+   "cs": "Adaptační kanály a test akčních členů mají vlastní stránku, tato řídicí jednotka je tam už vybraná. Než se v autě něco pohne, Caruspex se tam zeptá.",
+   "ru": "Каналы адаптации и тест исполнительных механизмов находятся на отдельной странице, этот блок управления там уже выбран. Прежде чем в машине что-либо сдвинется, Caruspex там спросит.",
+   "uk": "Канали адаптації та тест виконавчих механізмів мають окрему сторінку, цей блок керування там уже вибрано. Перш ніж в авто щось зрушить, Caruspex там запитає.",
+   "tr": "Adaptasyon kanalları ve aktüatör testinin kendi sayfası var, bu kontrol ünitesi orada zaten seçili. Araçta bir şey hareket etmeden önce Caruspex orada sorar.",
+   "ar": "لقنوات المواءمة واختبار المشغلات صفحة خاصة، ووحدة التحكم هذه محددة فيها مسبقًا. قبل أن يتحرك أي شيء في السيارة، يسأل Caruspex هناك.",
+   "he": "לערוצי ההתאמה ולבדיקת המפעילים יש דף משלהם, ויחידת הבקרה הזו כבר נבחרה בו. לפני שמשהו זז ברכב, Caruspex שואל שם.",
+   "zh": "匹配通道和执行元件测试有单独的页面，此控制单元在那里已选好。车上任何部件动作之前，Caruspex 都会在那里询问。",
+   "ja": "アダプテーションチャンネルとアクチュエーターテストには専用のページがあり、このコントロールユニットがすでに選ばれています。車の何かが動く前に、Caruspex がそこで確認します。",
+   "ko": "적응 채널과 액추에이터 테스트에는 전용 페이지가 있으며, 이 제어 장치가 이미 선택되어 있습니다. 차에서 무언가 움직이기 전에 Caruspex가 그곳에서 물어봅니다.",
+   "hi": "अडैप्टेशन चैनल और एक्चुएटर टेस्ट का अपना पेज है, यह कंट्रोल यूनिट वहाँ पहले से चुनी हुई है। कार में कुछ भी हिलने से पहले Caruspex वहाँ पूछता है।",
+   "id": "Kanal adaptasi dan uji aktuator punya halaman sendiri, unit kontrol ini sudah dipilih di sana. Sebelum ada yang bergerak di mobil, Caruspex bertanya di sana."
+  }
  }
 ]

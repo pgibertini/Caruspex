@@ -5144,6 +5144,12 @@ fn a_kkl_cable_is_a_connection_for_all_pages() {
     assert_eq!(faults[0]["rows"][0]["code"], "P0300");
     let pids = Collect::named(&events, "supported_pids");
     assert_eq!(pids[0]["pids"], json!([0x05, 0x0C, 0x10]));
+    // Every value names its measuring block.
+    let sources = &Collect::named(&events, "kkl_sources")[0]["sources"];
+    assert_eq!(
+        sources[2],
+        json!({ "pid": 0x10, "block": 3, "standard": true })
+    );
     assert!(worker.kkl_obd_timer.active);
 
     worker.handle(Job::StartLive(vec![0x05, 0x0C]));
