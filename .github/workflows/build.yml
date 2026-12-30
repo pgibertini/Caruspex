@@ -2,7 +2,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, "ci-trial/**"]
     # A version tag (v0.9.0) also publishes a release with the packages.
     tags: ["v*"]
   pull_request:
@@ -37,7 +37,7 @@ jobs:
   # Formatting, lints, generated tables and translations: once, on Linux.
   checks:
     name: Checks
-    runs-on: ubuntu-22.04
+    runs-on: ci-ubuntu-22.04
     # A hanging package mirror should fail fast, not block for six hours.
     timeout-minutes: 30
     steps:
@@ -202,7 +202,7 @@ jobs:
   # The J2534 driver calls themselves are Windows only and not covered here.
   sanitizers:
     name: Sanitizers
-    runs-on: ubuntu-24.04
+    runs-on: ci-ubuntu-22.04
     timeout-minutes: 45
     env:
       TARGET: x86_64-unknown-linux-gnu
@@ -262,17 +262,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Windows
-            os: windows-latest
-            artifact: caruspex-windows-x64
           # 22.04 on purpose: the AppImage then also runs on older systems,
           # it needs at least the glibc of the machine that built it.
           - name: Linux
-            os: ubuntu-22.04
+            os: ci-ubuntu-22.04
             artifact: caruspex-linux-x64
-          - name: macOS
-            os: macos-15
-            artifact: caruspex-macos
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -363,7 +357,7 @@ jobs:
   # the files. Read only: the artifact is the only thing it hands on.
   sbom:
     name: SBOM
-    runs-on: ubuntu-latest
+    runs-on: ci-ubuntu-22.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -420,7 +414,7 @@ jobs:
   android:
     name: Android
     needs: checks
-    runs-on: ubuntu-24.04
+    runs-on: ci-ubuntu-22.04
     timeout-minutes: 60
     outputs:
       signed: ${{ steps.apk.outputs.signed }}
