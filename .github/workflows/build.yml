@@ -42,9 +42,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Windows
-            os: ci-windows
-            artifact: caruspex-windows-x64
+          - name: Windows 4 vCPU
+            os: ci-windows-4
+            artifact: caruspex-ci-windows-4
+          - name: Windows 8 vCPU
+            os: ci-windows-8
+            artifact: caruspex-ci-windows-8
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -82,7 +85,9 @@ jobs:
       # Written on main only (see the Checks job).
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          save-if: ${{ github.ref == 'refs/heads/main' }}
+          # One cache per kind of runner, written here so that a second run can be measured.
+          key: ${{ matrix.os }}
+          save-if: true
 
       # Built before the tests: the app has the interface built in.
       - name: Interface
