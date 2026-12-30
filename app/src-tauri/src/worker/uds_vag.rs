@@ -40,7 +40,7 @@ struct Turn {
     found: Vec<Ecu>,
 }
 
-fn kind_of(ecu: Ecu) -> EcuKind {
+pub(super) fn kind_of(ecu: Ecu) -> EcuKind {
     match ecu.address() {
         0x01 => EcuKind::Engine,
         0x02 => EcuKind::Gearbox,
@@ -71,7 +71,7 @@ fn code_and_text(fault: &Kwp1281Fault) -> (String, String) {
 
 /// A unit may keep the same code twice (an Audi A4 B7 has P3101 with two
 /// states): one entry, failing now if either of them is.
-fn fault_rows(faults: &[Kwp1281Fault]) -> Vec<UdsDtcRow> {
+pub(super) fn fault_rows(faults: &[Kwp1281Fault]) -> Vec<UdsDtcRow> {
     let mut rows: Vec<UdsDtcRow> = Vec::new();
     for fault in faults {
         let (code, text) = code_and_text(fault);
