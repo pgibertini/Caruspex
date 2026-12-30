@@ -1,4 +1,4 @@
-name: Build (speed trial)
+name: Build (speed trial, parallel tests)
 
 on:
   push:
@@ -95,7 +95,12 @@ jobs:
       # Every package runs, so one run shows all failing tests; the step
       # still fails when one of them does.
       - name: Tests
-        run: cargo test --workspace --no-fail-fast
+        run: |
+          # cargo test runs the test programs one after the other, and many of them
+          # mostly wait. nextest runs all tests of all programs side by side.
+          curl -LsSf https://get.nexte.st/latest/linux | tar xz -C "$HOME/.cargo/bin"
+          cargo nextest run --workspace --no-fail-fast
+          cargo test --workspace --doc --no-fail-fast
 
       - name: Inno Setup (Windows only)
         if: runner.os == 'Windows'
