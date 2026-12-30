@@ -19,7 +19,7 @@ import { startSteps } from "../state/steps";
 import { startAi } from "../state/aiAlong";
 import { openSetup, setupStore } from "../state/setup";
 import { askStore } from "../state/fromStore";
-import { SetupAssistant } from "./SetupAssistant";
+import { SetupHost } from "./SetupHost";
 import { dropLayoutLater } from "./keptLayout";
 import { tellDamagedSettings } from "./settingsNotice";
 import { LogDrawer } from "./LogDrawer";
@@ -310,7 +310,7 @@ export function App({ startPage }: { startPage: string | null }) {
       <TestReportHost />
       <WholeCheckHost />
       <VehicleIdPromptHost />
-      <SetupAssistant />
+      <SetupHost />
     </div>
   );
 }
