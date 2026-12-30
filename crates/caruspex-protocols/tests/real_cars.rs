@@ -97,4 +97,16 @@ fn vw_golf_4_mk60_esp_sensors_decode() {
     let v = fields(&[0x53, 0x00, 0x24]);
     assert!(approx(v[0].value, 0.36));
     assert_eq!(v[0].unit, "bar");
+
+    // The wheel about a quarter turn to the left, then to the right: left
+    // is positive. The turn was not measured, so this shows the sign and
+    // not the scale.
+    let left = fields(&[0x51, 0x07, 0x5E]);
+    assert!(approx(left[0].value, 82.5125));
+    let right = fields(&[0x51, 0xFA, 0x82]);
+    assert!(approx(right[0].value, -61.5125));
+
+    // The brake pedal pressed hard.
+    let v = fields(&[0x53, 0x0C, 0x82]);
+    assert!(approx(v[0].value, 32.02));
 }
