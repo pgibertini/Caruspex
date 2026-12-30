@@ -1,8 +1,8 @@
-name: Build (Windows trial, parallel tests)
+name: Build (Windows service trial)
 
 on:
   push:
-    branches: ["ci-trial/our-windows"]
+    branches: ["ci-trial/windows-service"]
     # A version tag (v0.9.0) also publishes a release with the packages.
     tags: ["v*"]
   pull_request:
@@ -42,9 +42,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Windows GitHub
-            os: windows-latest
-            artifact: caruspex-windows-latest
+          - name: Windows 8 vCPU
+            os: ci-windows-8
+            artifact: caruspex-ci-windows-8
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

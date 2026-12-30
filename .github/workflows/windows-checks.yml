@@ -1,0 +1,42 @@
+name: Windows machine checks
+
+on:
+  push:
+    branches: ["ci-trial/windows-service"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check ${{ matrix.n }}
+    runs-on: ci-windows-8
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3]
+    steps:
+      - name: What a job can find on its machine
+        shell: powershell
+        run: |
+          "$env:COMPUTERNAME $(whoami) $((Get-CimInstance Win32_OperatingSystem).LastBootUpTime)"
+          query user
+          $code = curl.exe -s -o NUL -w '%{http_code}' -m 5 --local-port 1-1023 http://169.254.42.42/user_data/cloud-init
+          "settings of the agent: HTTP $code"
+          if ($code -ne '404') { exit 1 }
+          Get-Content C:\ci\agent.log
+          $k = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon'
+          Add-Type -AssemblyName System.DirectoryServices.AccountManagement
+          $ctx = New-Object System.DirectoryServices.AccountManagement.PrincipalContext('Machine')
+          $ok = $ctx.ValidateCredentials('runner', $k.DefaultPassword)
+          "password of the image still works: $ok"
+          if ($ok) { exit 1 }
+          Get-NetFirewallProfile | Select-Object Name, Enabled, DefaultInboundAction, AllowInboundRules | Format-Table
+          if (Test-Path C:\used) { "machine already used"; exit 1 }
+          New-Item C:\used | Out-Null
+          $global:LASTEXITCODE = 0
+      - name: Fail on purpose
+        if: matrix.n == 3
+        shell: bash
+        run: exit 7
