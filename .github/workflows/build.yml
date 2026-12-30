@@ -1,4 +1,4 @@
-name: Build (Windows trial)
+name: Build (Windows trial, parallel tests)
 
 on:
   push:
@@ -42,9 +42,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: Windows 4 vCPU
-            os: ci-windows-4
-            artifact: caruspex-ci-windows-4
           - name: Windows 8 vCPU
             os: ci-windows-8
             artifact: caruspex-ci-windows-8
@@ -98,7 +95,12 @@ jobs:
       # Every package runs, so one run shows all failing tests; the step
       # still fails when one of them does.
       - name: Tests
-        run: cargo test --workspace --no-fail-fast
+        run: |
+          # cargo test runs the test programs one after the other, and many of them
+          # mostly wait. nextest runs all tests of all programs side by side.
+          curl -LsSf https://get.nexte.st/latest/windows-tar | tar xz -C "$HOME/.cargo/bin"
+          cargo nextest run --workspace --no-fail-fast
+          cargo test --workspace --doc --no-fail-fast
 
       - name: Inno Setup (Windows only)
         if: runner.os == 'Windows'
