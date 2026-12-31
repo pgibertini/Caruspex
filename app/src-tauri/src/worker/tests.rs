@@ -5378,6 +5378,8 @@ fn a_kkl_cable_is_a_connection_for_all_pages() {
     assert_eq!(connected[0]["protocol"], "KKL / KWP1281");
     assert_eq!(connected[0]["route"]["kind"], "kkl");
     assert_eq!(connected[0]["route"]["device"], "sim:a2");
+    // Not a car that must stay off CAN: this cable has none.
+    assert!(!format!("{events:?}").contains("4Runner"));
     let faults = Collect::named(&events, "faults");
     assert_eq!(faults[0]["rows"][0]["code"], "P0300");
     let pids = Collect::named(&events, "supported_pids");

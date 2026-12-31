@@ -184,7 +184,8 @@ impl Worker {
         let without_can = order_leaves_out_can(protocol_order);
         self.elm.set_can_allowed(!without_can);
         self.never_over_can &= self.coming_back;
-        if without_can && !self.coming_back {
+        // Over a KKL cable there is no CAN to leave out, whatever the car.
+        if without_can && !self.coming_back && !self.facts.kkl {
             self.log(never_over_can_text());
         }
         if let Some(kbit) = self.truck_request {
