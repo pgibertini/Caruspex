@@ -253,6 +253,19 @@ impl Worker {
         }
     }
 
+    /// What is said to the units in a search goes to the log, and into the
+    /// file of a check of the whole car: this traffic does not pass the
+    /// adapter, where that file listens.
+    fn scan_log(&self) -> KLineLog {
+        let (sink, raw) = (self.sink.clone(), self.raw_log.clone());
+        Arc::new(move |m: &str| {
+            sink.emit("log_line", json!({ "line": m }));
+            if let Some(raw) = &raw {
+                raw.note(m);
+            }
+        })
+    }
+
     /// All units over the cable of the connection, one after another, for the
     /// page of all control units. The engine values pause meanwhile. The
     /// units an earlier search found in this car (`known`) are enough: one
@@ -270,7 +283,7 @@ impl Worker {
             clear_attempts
         };
         self.kkl_units = Some(KklUnits::default());
-        let (note, cancelled) = match open_vag_line(&device, None) {
+        let (note, cancelled) = match open_vag_line(&device, Some(self.scan_log())) {
             Ok((mut probe, _)) => {
                 let known = remembered(known, K_LINE);
                 let mut answered = 0;
