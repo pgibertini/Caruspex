@@ -430,5 +430,101 @@
    "hi": "अडैप्टेशन चैनल और एक्चुएटर टेस्ट का अपना पेज है, यह कंट्रोल यूनिट वहाँ पहले से चुनी हुई है। कार में कुछ भी हिलने से पहले Caruspex वहाँ पूछता है।",
    "id": "Kanal adaptasi dan uji aktuator punya halaman sendiri, unit kontrol ini sudah dipilih di sana. Sebelum ada yang bergerak di mobil, Caruspex bertanya di sana."
   }
+ },
+ {
+  "context": "caruspex::KklConnection",
+  "de": "Caruspex ist schon über das KKL-Kabel verbunden. Diese Seite spricht über dasselbe Kabel direkt mit dem Steuergerät. Solange es geöffnet ist, pausieren die anderen Seiten, danach geht es dort weiter.",
+  "en": "Caruspex is already connected over the KKL cable. This page talks to the control unit directly, over the same cable. While it is open the other pages pause, afterwards they carry on.",
+  "tr": {
+   "es": "Caruspex ya está conectado por el cable KKL. Esta página habla directamente con la unidad de control por el mismo cable. Mientras está abierta, las demás páginas se pausan y después continúan.",
+   "fr": "Caruspex est déjà connecté par le câble KKL. Cette page parle directement au calculateur, par le même câble. Tant qu'il est ouvert, les autres pages sont en pause, puis elles reprennent.",
+   "pt": "O Caruspex já está ligado pelo cabo KKL. Esta página fala diretamente com a central pelo mesmo cabo. Enquanto ela está aberta, as outras páginas ficam em pausa e depois continuam.",
+   "it": "Caruspex è già connesso con il cavo KKL. Questa pagina parla direttamente con la centralina, con lo stesso cavo. Finché è aperta, le altre pagine sono in pausa, poi riprendono.",
+   "nl": "Caruspex is al verbonden via de KKL-kabel. Deze pagina praat via dezelfde kabel rechtstreeks met de regeleenheid. Zolang die geopend is, pauzeren de andere pagina's, daarna gaan ze verder.",
+   "pl": "Caruspex jest już połączony przez kabel KKL. Ta strona rozmawia bezpośrednio ze sterownikiem przez ten sam kabel. Dopóki jest otwarty, inne strony są wstrzymane, potem działają dalej.",
+   "cs": "Caruspex je už připojen přes kabel KKL. Tato stránka mluví přímo s řídicí jednotkou přes stejný kabel. Dokud je otevřená, ostatní stránky čekají, potom pokračují.",
+   "ru": "Caruspex уже подключён через кабель KKL. Эта страница общается с блоком управления напрямую по тому же кабелю. Пока он открыт, остальные страницы на паузе, потом они продолжат работу.",
+   "uk": "Caruspex уже підключено через кабель KKL. Ця сторінка спілкується з блоком керування напряму тим самим кабелем. Поки його відкрито, інші сторінки на паузі, потім вони продовжать роботу.",
+   "tr": "Caruspex zaten KKL kablosuyla bağlı. Bu sayfa aynı kablo üzerinden doğrudan kontrol ünitesiyle konuşur. Ünite açıkken diğer sayfalar duraklar, sonra devam eder.",
+   "ar": "Caruspex متصل بالفعل عبر كابل KKL. تتحدث هذه الصفحة مباشرة مع وحدة التحكم عبر الكابل نفسه. ما دامت مفتوحة تتوقف الصفحات الأخرى مؤقتًا، ثم تتابع بعد ذلك.",
+   "he": "Caruspex כבר מחובר דרך כבל KKL. הדף הזה מדבר ישירות עם יחידת הבקרה באותו כבל. כל עוד היא פתוחה הדפים האחרים מושהים, ואחר כך הם ממשיכים.",
+   "zh": "Caruspex 已通过 KKL 线连接。此页面用同一根线直接与控制单元通信。控制单元打开期间，其他页面会暂停，之后继续。",
+   "ja": "Caruspex はすでに KKL ケーブルで接続されています。このページは同じケーブルでコントロールユニットと直接通信します。開いている間は他のページが一時停止し、その後再開します。",
+   "ko": "Caruspex는 이미 KKL 케이블로 연결되어 있습니다. 이 페이지는 같은 케이블로 제어 장치와 직접 통신합니다. 열려 있는 동안 다른 페이지는 일시 중지되고, 그 후 계속됩니다.",
+   "hi": "Caruspex पहले से KKL केबल से जुड़ा है। यह पेज उसी केबल से सीधे कंट्रोल यूनिट से बात करता है। जब तक वह खुली है, बाकी पेज रुके रहते हैं, उसके बाद वे आगे चलते हैं।",
+   "id": "Caruspex sudah terhubung lewat kabel KKL. Halaman ini berbicara langsung dengan unit kontrol lewat kabel yang sama. Selama unit terbuka, halaman lain dijeda, setelah itu berlanjut lagi."
+  }
+ },
+ {
+  "context": "caruspex::KklConnection",
+  "de": "Steuergerät öffnen",
+  "en": "Open control unit",
+  "tr": {
+   "es": "Abrir unidad de control",
+   "fr": "Ouvrir le calculateur",
+   "pt": "Abrir central",
+   "it": "Apri centralina",
+   "nl": "Regeleenheid openen",
+   "pl": "Otwórz sterownik",
+   "cs": "Otevřít řídicí jednotku",
+   "ru": "Открыть блок управления",
+   "uk": "Відкрити блок керування",
+   "tr": "Kontrol ünitesini aç",
+   "ar": "فتح وحدة التحكم",
+   "he": "פתיחת יחידת הבקרה",
+   "zh": "打开控制单元",
+   "ja": "コントロールユニットを開く",
+   "ko": "제어 장치 열기",
+   "hi": "कंट्रोल यूनिट खोलें",
+   "id": "Buka unit kontrol"
+  }
+ },
+ {
+  "context": "caruspex::KklConnection",
+  "de": "Steuergerät schließen",
+  "en": "Close control unit",
+  "tr": {
+   "es": "Cerrar unidad de control",
+   "fr": "Fermer le calculateur",
+   "pt": "Fechar central",
+   "it": "Chiudi centralina",
+   "nl": "Regeleenheid sluiten",
+   "pl": "Zamknij sterownik",
+   "cs": "Zavřít řídicí jednotku",
+   "ru": "Закрыть блок управления",
+   "uk": "Закрити блок керування",
+   "tr": "Kontrol ünitesini kapat",
+   "ar": "إغلاق وحدة التحكم",
+   "he": "סגירת יחידת הבקרה",
+   "zh": "关闭控制单元",
+   "ja": "コントロールユニットを閉じる",
+   "ko": "제어 장치 닫기",
+   "hi": "कंट्रोल यूनिट बंद करें",
+   "id": "Tutup unit kontrol"
+  }
+ },
+ {
+  "context": "caruspex::KklConnection",
+  "de": "Kabel verbunden, Steuergerät noch nicht geöffnet",
+  "en": "Cable connected, control unit not opened yet",
+  "tr": {
+   "es": "Cable conectado, unidad de control aún sin abrir",
+   "fr": "Câble connecté, calculateur pas encore ouvert",
+   "pt": "Cabo ligado, central ainda não aberta",
+   "it": "Cavo connesso, centralina non ancora aperta",
+   "nl": "Kabel verbonden, regeleenheid nog niet geopend",
+   "pl": "Kabel połączony, sterownik jeszcze nieotwarty",
+   "cs": "Kabel připojen, řídicí jednotka zatím neotevřena",
+   "ru": "Кабель подключён, блок управления ещё не открыт",
+   "uk": "Кабель підключено, блок керування ще не відкрито",
+   "tr": "Kablo bağlı, kontrol ünitesi henüz açılmadı",
+   "ar": "الكابل متصل، ووحدة التحكم لم تُفتح بعد",
+   "he": "הכבל מחובר, יחידת הבקרה עוד לא נפתחה",
+   "zh": "线已连接，控制单元尚未打开",
+   "ja": "ケーブル接続済み、コントロールユニットは未オープン",
+   "ko": "케이블 연결됨, 제어 장치는 아직 열리지 않음",
+   "hi": "केबल जुड़ी है, कंट्रोल यूनिट अभी नहीं खोली गई",
+   "id": "Kabel terhubung, unit kontrol belum dibuka"
+  }
  }
 ]

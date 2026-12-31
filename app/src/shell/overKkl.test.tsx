@@ -8,6 +8,10 @@ vi.mock("../lib/store", async (original) => ({
   ...(await original<typeof import("../lib/store")>()),
   useStore: (store: { get(): object }, select: (state: object) => unknown) => select(store.get()),
 }));
+vi.mock("../state/liveView", async (original) => ({
+  ...(await original<object>()),
+  useLiveValues: (pids: readonly number[]) => pids.map(() => undefined),
+}));
 vi.mock("../components/Term", async (original) => ({
   ...(await original<object>()),
   Term: () => null,
@@ -16,8 +20,11 @@ vi.mock("../components/Term", async (original) => ({
 
 import type { ConnectRoute } from "../api";
 import { KklSource } from "../components/KklSource";
+import { readableGauges } from "../pages/dashboard/GaugeCard";
 import EvPage from "../pages/EvPage";
+import KklToolsPage from "../pages/KklToolsPage";
 import MonitorPage from "../pages/MonitorPage";
+import ThrottlePage from "../pages/ThrottlePage";
 import ToolsPage from "../pages/ToolsPage";
 import UsedCarPage from "../pages/UsedCarPage";
 import { session } from "../state/session";
@@ -66,4 +73,27 @@ it.each([
   expect(renderToStaticMarkup(<Component />)).toContain(text);
   connect("serial", "");
   expect(renderToStaticMarkup(<Component />)).not.toContain(text);
+});
+
+it.each([
+  ["throttle", ThrottlePage],
+  ["output test", KklToolsPage],
+])("does not call the %s page unconnected over the cable of the app", (_, Component) => {
+  connect("kkl", "");
+  const over = renderToStaticMarkup(<Component />);
+  expect(over).toContain("Kabel verbunden, Steuergerät noch nicht geöffnet");
+  expect(over).toContain("Steuergerät öffnen");
+  expect(over).not.toContain("nicht verbunden<");
+  expect(over).not.toContain("Anschluss:");
+  connect("serial", "");
+  const other = renderToStaticMarkup(<Component />);
+  expect(other).toContain("nicht verbunden<");
+  expect(other).toContain("Anschluss:");
+});
+
+it("leaves out the gauges the cable has no value for", () => {
+  const sources = { 0x0c: {}, 0x05: {} };
+  expect([0x0c, 0x11, 0x05].filter(readableGauges(true, sources))).toEqual([0x0c, 0x05]);
+  expect([0x0c, 0x11].filter(readableGauges(false, sources))).toEqual([0x0c, 0x11]);
+  expect([0x0c, 0x11].filter(readableGauges(true, {}))).toEqual([0x0c, 0x11]);
 });
