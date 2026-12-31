@@ -203,6 +203,12 @@ impl Worker {
             .unwrap_or_default()
     }
 
+    /// Whether the connection can never answer this PID: over a KKL cable
+    /// only the values found in the measuring blocks when connecting.
+    pub(super) fn kkl_leaves_out(&self, pid: i32) -> bool {
+        self.kkl_obd.is_some() && self.kkl_sources().iter().all(|s| i32::from(s.pid) != pid)
+    }
+
     pub(super) fn kkl_obd_tick(&mut self) {
         if let Some(obd) = &self.kkl_obd {
             locked(obd).keep_alive();

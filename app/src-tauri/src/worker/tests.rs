@@ -5392,7 +5392,9 @@ fn a_kkl_cable_is_a_connection_for_all_pages() {
     );
     assert!(worker.kkl_obd_timer.active);
 
-    worker.handle(Job::StartLive(vec![0x05, 0x0C]));
+    // The throttle (0x11) is in no block: it is not asked over and over.
+    worker.handle(Job::StartLive(vec![0x05, 0x0C, 0x11]));
+    assert_eq!(worker.poll_pids, [0x05, 0x0C]);
     worker.poll_tick();
     worker.send_waiting();
     let events = sink.take();
